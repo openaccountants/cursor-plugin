@@ -2,7 +2,7 @@
 
 **2,168 accountant-written tax and accounting skills** covering **218 countries plus all 50 US states and DC**, directly inside Cursor.
 
-Professional review varies by skill version: some are accountant-approved, others are source-cited drafts. Check the [current catalogue](https://www.openaccountants.com/skills) for each skill's review status, reviewer, version and review date.
+Professional review varies by skill version: some carry an `approved` label with accountant details, others are `not_yet_approved` source-cited drafts. Check each skill's returned approval status or the [current catalogue](https://www.openaccountants.com/skills) for its review status, reviewer, version and review date.
 
 > Built for AI agents that need tax and accounting computation — VAT/GST, income tax, payroll, formation, cross-border, and more.
 

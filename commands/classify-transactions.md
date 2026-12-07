@@ -12,9 +12,9 @@ description: Classify bank statement transactions into accounting categories usi
    - The purpose: bookkeeping, VAT return, income tax prep, or all
 
 2. Load the relevant skills via MCP:
-   - Call `start({ intent: "Classify transactions for <purpose> for <confirmed period>", jurisdiction: "<code>" })` and load each exact slug in `skills_to_load` with `get_skill({ slug })`
-   - For further discovery: `search_skills({ query: "bookkeeping", jurisdiction: "<code>" })`, then load the exact returned slugs. Do not construct a slug from the country code.
-   - Check the fetched version's jurisdiction, applicable period and sources before applying it.
+   - Call `start({ intent: "Classify transactions for <purpose> for <confirmed period>", jurisdiction: "<code>" })` and open each exact slug returned with `get_skill({ slug })`
+   - For further discovery (such as bookkeeping or chart-of-accounts skills), call `start` again with a refined `intent` (for example `"bookkeeping chart of accounts"`) and the same `jurisdiction`, then open the exact returned slugs with `get_skill({ slug })`. Do not construct a slug from the country code.
+   - Call `get_skill` again with `sections` (array of integer index numbers from `section_index`) or `all_sections: true` if needed sections were not inlined. Check the fetched version's jurisdiction, applicable period, sources and approval label (`approved` vs `not_yet_approved`) before applying it.
 
 3. For each transaction, output a row:
    - Date, description, amount
@@ -25,6 +25,6 @@ description: Classify bank statement transactions into accounting categories usi
 
 4. Surface any **AUDIT FLASH POINT** items from the loaded skills.
 
-5. Conclude with a summary table and recommend a qualified professional review the classification before it is used for filing. Cite each skill slug and its available version or review date. Attribute authorship and professional review separately, naming a reviewer only when the version's published review record identifies one. Include any booking link the skill footer includes; do not invent a reviewer or booking link.
+5. Conclude with a summary table and recommend a qualified professional review the classification before it is used for filing. Cite each skill slug and its available version, approval label (`approved` vs `not_yet_approved`) or review date. Attribute authorship and professional review separately, naming a reviewer only when an `approved` record identifies one. Include any booking link the skill footer includes; do not invent a reviewer or booking link.
 
-Keep bank statements and identifiers out of MCP discovery requests. These steps do not authorise saving or sending the user's records or contacting OpenAccountants.
+Keep bank statements and identifiers out of MCP discovery requests. Do not call `share_with_openaccountants` or otherwise save or send the user's records or contact OpenAccountants unless the user explicitly asks.
