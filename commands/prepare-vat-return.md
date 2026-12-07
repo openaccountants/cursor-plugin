@@ -22,7 +22,7 @@ description: Prepare a VAT, GST, or sales-tax return for a specific jurisdiction
    - Reconciliation against gross receipts
    - Deadlines and filing mechanics for the jurisdiction
    - Provenance footer, kept as the skill returns it
-   - Each skill slug and its available version, approval label (`approved` vs `not_yet_approved`) or review date. Attribute authorship and professional review separately, naming a reviewer only when an `approved` record identifies one.
+   - Each skill slug and its returned approval status (`approved` with named accountant, or `not_yet_approved`; describe a missing record as unconfirmed), plus any available version and review date. Attribute authorship and professional review separately, naming a reviewer only when an `approved` record identifies one.
 
 5. Remind the user this working paper needs a qualified professional review before filing. Keep any booking link the skill footer includes; do not invent a reviewer or booking link.
 

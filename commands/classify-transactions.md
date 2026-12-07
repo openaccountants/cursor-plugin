@@ -25,6 +25,6 @@ description: Classify bank statement transactions into accounting categories usi
 
 4. Surface any **AUDIT FLASH POINT** items from the loaded skills.
 
-5. Conclude with a summary table and recommend a qualified professional review the classification before it is used for filing. Cite each skill slug and its available version, approval label (`approved` vs `not_yet_approved`) or review date. Attribute authorship and professional review separately, naming a reviewer only when an `approved` record identifies one. Include any booking link the skill footer includes; do not invent a reviewer or booking link.
+5. Conclude with a summary table and recommend a qualified professional review the classification before it is used for filing. Cite each skill slug and its returned approval status (`approved` with named accountant, or `not_yet_approved`; describe a missing record as unconfirmed), plus any available version and review date. Attribute authorship and professional review separately, naming a reviewer only when an `approved` record identifies one. Include any booking link the skill footer includes; do not invent a reviewer or booking link.
 
 Keep bank statements and identifiers out of MCP discovery requests. Do not call `share_with_openaccountants` or otherwise save or send the user's records or contact OpenAccountants unless the user explicitly asks.
